@@ -1,0 +1,17 @@
+package step3
+
+func intersection(nums1 []int, nums2 []int) []int {
+	seen := make(map[int]struct{}, len(nums1))
+	for _, num := range nums1 {
+		seen[num] = struct{}{}
+	}
+
+	common := make([]int, 0, len(seen))
+	for _, num := range nums2 {
+		if _, ok := seen[num]; ok {
+			common = append(common, num)
+			delete(seen, num)
+		}
+	}
+	return common
+}
