@@ -68,3 +68,29 @@
 ## Step3
 
 - step2の実装を練習
+
+## Step4
+
+- レビューを元に書き直した
+  - [レビューコメント](https://github.com/gracefulm/coding-practice/pull/17#discussion_r4927032882)
+
+> 比較を目的として正規化する場合は canonicalize と呼ぶようです。
+
+- `normalizeEmail` を `canonicalizeEmail` に、`normalizedEmail` を `canonicalEmail` に変えた
+- normalize と canonicalize の違い
+  - normalize: データを決まった形に整えること全般（表記揺れをなくす、小文字にそろえるなど）
+  - canonicalize: 同じものとみなす値を、比較できるように1つの代表の形（canonical form）にそろえること。canonical URL や `filepath.Clean` など
+  - 今回は「同じ宛先に届くアドレスを1つの代表に寄せて、重複を数える」処理なので canonicalize のほうが意図に合う
+
+### `+` と `fmt.Sprintf` の使い分け
+
+- [レビューコメント](https://github.com/gracefulm/coding-practice/pull/17#discussion_r4927099698)
+
+> + の数が多くなってきたら fmt.Sprintf を使ったほうが良いと思います。今回の場合は + のほうが読みやすいように思いました。
+
+- [Google Go Style Guide](https://google.github.io/styleguide/go/best-practices#prefer-fmtsprintf-when-formatting) では、書式つきで複雑な文字列を組み立てるときは `fmt.Sprintf` を勧めている。`+` を並べると完成形が見えにくくなるため
+- 使い分け
+  - 2〜3個をつなぐだけなら `+`。性能の面でも読みやすさの面でもこちらがよい
+  - 連結する数が増えたり、書式を指定したりするときは `fmt.Sprintf`。書式文字列を見れば完成形が分かる
+  - スタイルガイドは唯一の正解ではないので、自分の基準を持ちつつ、最終的にはチームの書き方に合わせる
+- 今回は3つをつなぐだけなので `local + "@" + domain` のままにした
