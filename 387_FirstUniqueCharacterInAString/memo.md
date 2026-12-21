@@ -81,3 +81,28 @@
 ## Step3
 
 - Step2のcountingの実装を練習
+
+## Step4
+
+### 略語を使わない
+
+- [レビューコメント](https://github.com/gracefulm/coding-practice/pull/18#discussion_r4992093999)
+  - 参照先: <https://github.com/hemispherium/LeetCode_Arai60/pull/10#discussion_r2618518592>
+
+> 英単語から文字を削って識別子にすると、読み手の認知負荷が上がる場合があります。原則としてフルスペルで記述することをお勧めします。
+
+- firstindex の `idx` を `index` に変えた
+- 基準
+  - 単語の途中の文字を削った略語（`idx`、`cnt`、`str` など）は避け、フルスペルで書く
+  - [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html#General_Naming_Rules): "Do not abbreviate by deleting letters within a word."
+  - 広く知られた略語（API、JSON、DNS など）やチーム内で一般的な略語は使ってよい
+  - `num`（number of）、`sum`、`max`、`min` のような prefix はよく見かけるので問題ない
+  - スタイルガイドは唯一の正解ではないので、自分の基準を持ちつつ、最終的にはチームの書き方に合わせる
+
+### firstindex のバグ修正
+
+- 2回目のループで最小の位置を探す途中に `return idx` していた
+  - `firstIndex` はアルファベット順（a〜z）に並んでいるので、「アルファベット順で最初の、1回だけ出てくる文字」の位置を返していた
+  - 例: `"leetcode"` で 4（`c`）を返していた。正解は 0（`l`）
+- `return` をやめて `result = index` で最小値を更新し、ループの後で返すように直した
+- テストを書いていれば問題の例ですぐに気づけた。最小値・最大値を探すループでは、途中で return していないかを確認する

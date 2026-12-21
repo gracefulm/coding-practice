@@ -23,9 +23,9 @@ func firstUniqChar(s string) int {
 
 	// 2回目のループは s ではなく 26 文字分だけで済む
 	result := -1
-	for _, idx := range firstIndex {
-		if idx >= 0 && (result == -1 || idx < result) {
-			return idx
+	for _, index := range firstIndex {
+		if index >= 0 && (result == -1 || index < result) {
+			result = index
 		}
 	}
 	return result
