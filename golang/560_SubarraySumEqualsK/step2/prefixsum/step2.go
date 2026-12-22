@@ -1,4 +1,4 @@
-package step2
+package prefixsum
 
 func subarraySum(nums []int, k int) int {
 	prefixSumToCount := make(map[int]int, len(nums))
