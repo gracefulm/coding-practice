@@ -28,8 +28,9 @@ gh pr list --head "$(git branch --show-current)" --state open
 
 ## Step 2 — Identify the problem
 
-Problem directories are named `<number>_<PascalCaseTitle>` (e.g.
-`373_FindKPairsWithSmallestSums`). Find the directory touched by the branch:
+Problem directories live under a language directory and are named
+`<lang>/<number>_<PascalCaseTitle>` (e.g.
+`golang/373_FindKPairsWithSmallestSums`). Find the directory touched by the branch:
 
 ```bash
 git diff --name-only origin/main...HEAD
