@@ -41,7 +41,7 @@
   - nestedloop（数十ms）より100倍前後速い
 - `make(map[int]int, len(nums))` のように容量を指定すると、要素追加時のmapの拡張（再ハッシュ）を避けられる
   - 実測では書き込みが約3倍速くなった
-  - 詳しくは [notes/go-make-and-map.md](../notes/go-make-and-map.md)
+  - 詳しくは [notes/go-make-and-map.md](../../notes/go-make-and-map.md)
 
 ### 比較
 

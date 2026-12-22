@@ -36,12 +36,21 @@
   - ブランチ名
     - {問題No}_{問題タイトル(snake_case)}
       - e.g. `141. Linked List Cycle`の場合、`141_linked_list_cycle`となる
-- LeetCodeの問題ごとにフォルダを作成します。
+- LeetCodeの問題ごとに、言語のフォルダの下にフォルダを作成します。
   - フォルダ名
-    - {問題No}_{問題タイトル(CamelCase)}
-      - e.g. `141. Linked List Cycle`の場合、`141_LinkedListCycle`となる
-  - フォルダ内は、step1.go、step2.go、step3.go とmemo.mdとなります。
+    - {言語}/{問題No}_{問題タイトル(PascalCase)}
+      - e.g. `141. Linked List Cycle`をGoで解く場合、`golang/141_LinkedListCycle`となる
+  - フォルダ内は、step1/step1.go、step2/step2.go、step3/step3.go とmemo.mdとなります。
     - 使用する言語は自由
+  - 雛形は次のコマンドで作れます。フォルダ・memo.md・各stepのファイルを作り、ブランチ名を表示します。
+
+    ```sh
+    make init-problem lang=go problem="200. Number of Islands"
+    # または
+    scripts/init-problem.sh go "200. Number of Islands"
+    ```
+
+    - 対応している言語: `go`（`golang/` に作る）
   - memo.md内に各ステップで感じたことを追記します。（これはプルリクのメッセージでもよい）
   - その他、最初に思い浮かんだコードなどもフォルダ内に保存してよいです。
 - プルリクエストのメッセージは以下のようにします。
