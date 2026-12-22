@@ -39,7 +39,7 @@
   - 初期化: h 回 Push、1回 O(log h) で O(h · log h)
   - メインループ: 1周で結果が1つ増えるので最大 k 回。1周で Pop 1回 + Push 最大1回、どちらも O(log h) で O(k · log h)
   - h ≤ k なので初期化はメインループ以下になり、全体は O(k · log h)
-  - 見積もり: k = h = 10^4 で 10^4 × log₂(10^4) ≈ 1.4 × 10^5 回。Push + Pop 1組 約 73 ns（[実測値](../notes/complexity-and-runtime.md)）× 10^4 ≈ 1ms 未満
+  - 見積もり: k = h = 10^4 で 10^4 × log₂(10^4) ≈ 1.4 × 10^5 回。Push + Pop 1組 約 73 ns（[実測値](../../notes/complexity-and-runtime.md)）× 10^4 ≈ 1ms 未満
 - 空間計算量: O(k)。返り値を除けば O(min(n, k))
   - ヒープ: O(h)。最初に h 個 Push したあとは Pop 1回につき Push 最大1回なので、サイズは h から増えない
   - 返り値: ペア k 個で O(k)
