@@ -10,3 +10,4 @@
 - [Go の slices.Sort の計算量](go-slices-sort.md)
 - [Go の文字リテラルと文字列リテラル](go-rune-and-string-literals.md)
 - [スタックとヒープ](go-stack-and-heap.md)
+- [Go のスタックのサイズ](go-stack-size.md)
