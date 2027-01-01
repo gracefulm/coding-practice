@@ -1,0 +1,46 @@
+package step3
+
+const land = 1
+
+var directions = [...][2]int{{1, 0}, {0, 1}, {-1, 0}, {0, -1}}
+
+func maxAreaOfIsland(grid [][]int) int {
+	visited := make([][]bool, len(grid))
+	for row := range grid {
+		visited[row] = make([]bool, len(grid[row]))
+	}
+
+	maxArea := 0
+	for row := range grid {
+		for col := range grid[row] {
+			if visited[row][col] || grid[row][col] != land {
+				continue
+			}
+			maxArea = max(maxArea, calculateArea(grid, visited, row, col))
+		}
+	}
+	return maxArea
+}
+
+func calculateArea(grid [][]int, visited [][]bool, row, col int) int {
+	area := 1
+	visited[row][col] = true
+	queue := [][2]int{{row, col}}
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
+		for _, d := range directions {
+			nextRow, nextCol := current[0]+d[0], current[1]+d[1]
+			if nextRow < 0 || len(grid) <= nextRow || nextCol < 0 || len(grid[nextRow]) <= nextCol {
+				continue
+			}
+			if visited[nextRow][nextCol] || grid[nextRow][nextCol] != land {
+				continue
+			}
+			area++
+			visited[nextRow][nextCol] = true
+			queue = append(queue, [2]int{nextRow, nextCol})
+		}
+	}
+	return area
+}
