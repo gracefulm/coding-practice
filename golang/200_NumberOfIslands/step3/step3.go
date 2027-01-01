@@ -23,7 +23,7 @@ func sinkIsland(grid [][]byte, row, col int) {
 		currentRow, currentCol := current[0], current[1]
 		for _, d := range directions {
 			nextRow, nextCol := currentRow+d[0], currentCol+d[1]
-			if nextRow < 0 || len(grid) <= nextRow || nextCol < 0 || len(grid[nextRow]) <= nextCol {
+			if !(0 <= nextRow && nextRow < len(grid) && 0 <= nextCol && nextCol < len(grid[nextRow])) {
 				continue
 			}
 			if grid[nextRow][nextCol] != '1' {

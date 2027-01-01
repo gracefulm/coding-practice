@@ -28,7 +28,7 @@ func markIsland(grid [][]byte, visited [][]bool, row, col int) {
 		currentRow, currentCol := current[0], current[1]
 		for _, d := range directions {
 			newRow, newCol := currentRow+d[0], currentCol+d[1]
-			if newRow < 0 || newRow >= len(grid) || newCol < 0 || newCol >= len(grid[newRow]) {
+			if !(0 <= newRow && newRow < len(grid) && 0 <= newCol && newCol < len(grid[newRow])) {
 				continue
 			}
 			if visited[newRow][newCol] || grid[newRow][newCol] != '1' {

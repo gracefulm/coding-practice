@@ -41,21 +41,21 @@ func (uf *UnionFind) Union(a, b int) bool {
 }
 
 func numIslands(grid [][]byte) int {
-	rows, cols := len(grid), len(grid[0])
-	uf := NewUnionFind(rows * cols)
+	numRows, numCols := len(grid), len(grid[0])
+	uf := NewUnionFind(numRows * numCols)
 	count := 0
-	for row := range rows {
+	for row := range numRows {
 		for col := range grid[row] {
 			if grid[row][col] != '1' {
 				continue
 			}
 			count++
-			id := row*cols + col
+			id := row*numCols + col
 			// 上と左は相手側から見てもらえるので、下と右だけをチェックする
-			if row+1 < rows && grid[row+1][col] == '1' && uf.Union(id, id+cols) {
+			if row+1 < numRows && grid[row+1][col] == '1' && uf.Union(id, id+numCols) {
 				count--
 			}
-			if col+1 < cols && grid[row][col+1] == '1' && uf.Union(id, id+1) {
+			if col+1 < numCols && grid[row][col+1] == '1' && uf.Union(id, id+1) {
 				count--
 			}
 		}

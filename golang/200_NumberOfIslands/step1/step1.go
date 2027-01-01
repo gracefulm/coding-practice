@@ -19,10 +19,10 @@ func numIslands(grid [][]byte) int {
 // 一度数えた島を numIslands が二重に数えないようにするためです。
 // DFS(Depth-First Search) を使用します。
 func sinkIsland(grid [][]byte, row, col int) {
-	if row < 0 || len(grid) <= row {
+	if !(0 <= row && row < len(grid)) {
 		return
 	}
-	if col < 0 || len(grid[row]) <= col {
+	if !(0 <= col && col < len(grid[row])) {
 		return
 	}
 	if grid[row][col] != '1' {
