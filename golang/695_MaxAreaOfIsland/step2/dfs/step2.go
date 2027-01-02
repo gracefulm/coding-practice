@@ -20,7 +20,7 @@ func maxAreaOfIsland(grid [][]int) int {
 // calculateArea は (row, col) から到達できる未訪問の陸地の数を返す。
 // 範囲外・海・訪問済みのマスなら 0 を返す。
 func calculateArea(grid [][]int, visited [][]bool, row, col int) int {
-	if row < 0 || len(grid) <= row || col < 0 || len(grid[row]) <= col {
+	if !(0 <= row && row < len(grid) && 0 <= col && col < len(grid[row])) {
 		return 0
 	}
 	if visited[row][col] || grid[row][col] != land {
